@@ -56,6 +56,8 @@ public class Main {
                     case 4 -> menu.actualizarProducto();
                     case 5 -> menu.eliminarProducto();
                     case 6 -> System.out.println("¡Hasta luego!");
+                    case 7 -> menu.listarProductosRubro(); // opción extra para vender productos
+
                     default -> System.out.println("Opción inválida. Elija un número del 1 al 6.");
                 }
             } catch (ProductoNoEncontradoException | StockInsuficienteException e) {
@@ -92,11 +94,12 @@ public class Main {
     // respeta el encapsulamiento y nos asegura que los productos de
     // prueba pasen por las mismas validaciones que cualquier otro.
     private static void cargarDatosDePrueba(ProductoService service) {
-        service.guardar(new Producto("Café molido 500g", 4500, 30, "Bebidas"));
-        service.guardar(new Producto("Yerba mate 1kg", 3200, 50, "Bebidas"));
-        service.guardar(new Producto("Galletitas dulces", 1850, 100, "Almacén"));
-        service.guardar(new Producto("Aceite de oliva 500ml", 6700, 20, "Almacén"));
-        service.guardar(new Producto("Chocolate amargo 70%", 2900, 15, "Golosinas"));
-        System.out.println("✔ Se cargaron 5 productos de prueba.\n");
+        service.guardar(new Producto("Cemento x 50 kg", 15000, 300, "bolsas"));
+        service.guardar(new Producto("Cal hidratada x 25 kg", 6000, 500, "bolsas"));
+        service.guardar(new Producto("Ladrillo comun (unidad)", 1200, 10000, "ladrillos"));
+        service.guardar(new Producto("Ladrillo hueco 8x18x33 (unidad)", 4000, 200, "ladrillos"));
+        service.guardar(new Producto("Varilla de hierro de 10 mm (unidad)", 45000, 15, "Acero"));
+        service.guardar(new Producto("varilla de hierro de 12 mm (unidad)", 65000, 18, "Acero"));
+        System.out.println("✔ Se cargaron 6 productos de prueba.\n");
     }
 }

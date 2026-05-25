@@ -41,14 +41,15 @@ public class MenuProducto {
     // ----------------------------------------------------------------
 
     public void mostrarMenu() {
-        System.out.println("======= TechLab - Gestión de Productos =======");
+        System.out.println("******* Materiales para la Construccion - Corralon 'El Millo'*******");
         System.out.println("1) Agregar producto");
         System.out.println("2) Listar productos");
         System.out.println("3) Buscar producto por ID");
         System.out.println("4) Actualizar producto");
         System.out.println("5) Eliminar producto");
         System.out.println("6) Salir");
-        System.out.println("==============================================");
+        System.out.println("7) Listar productos por rubro");
+        System.out.println("********************************************************************");
     }
 
     // ----------------------------------------------------------------
@@ -124,6 +125,23 @@ public class MenuProducto {
         int id = Validador.leerEntero(sc, "Ingrese el id del producto a eliminar: ");
         service.eliminar(id);
         System.out.println("Producto eliminado.");
+    }
+
+    public void listarProductosRubro() {
+        // Recibimos un List, ver explicación en ProductoService
+        List<Producto> lista = service.listarTodos();
+
+        if (lista.isEmpty()) {
+            System.out.println("No hay productos cargados.");
+            return;
+        }
+
+        System.out.println("--- Catálogo ---");
+        for (Producto p : lista) {
+            // Java llama automáticamente a p.toString() al
+            // imprimir un objeto con println.
+            System.out.println(p);
+        }
     }
 }
 
